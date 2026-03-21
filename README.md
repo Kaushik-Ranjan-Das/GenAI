@@ -39,12 +39,34 @@ npm run dev
 - **AI**: Claude API via `@anthropic-ai/sdk`
 - **Styling**: Custom CSS with dark theme
 
-## Deployment
+## Deploy (Local Server + Cloudflare Tunnel)
 
-Deploy to Vercel:
+Run the app on your PC and expose it to the internet with a free public URL — no cloud hosting needed.
+
+### 1. Install cloudflared
+
+- **macOS**: `brew install cloudflared`
+- **Windows**: `winget install Cloudflare.cloudflared`
+- **Linux**: [Download from Cloudflare](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/)
+
+### 2. Set your API key
 
 ```bash
-npx vercel
+cp .env.example .env.local
+# Edit .env.local and add your ANTHROPIC_API_KEY
 ```
 
-Set `ANTHROPIC_API_KEY` in your Vercel project environment variables.
+### 3. Start with tunnel
+
+```bash
+npm run tunnel
+```
+
+This will:
+1. Build the Next.js app
+2. Start the server on `localhost:3000`
+3. Create a Cloudflare Tunnel with a public `https://xxx.trycloudflare.com` URL
+
+Share that URL with anyone — it works as long as your PC is running.
+
+> **Note:** The free quick tunnel gives you a random URL each time. For a permanent custom domain, set up a [named Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/).
